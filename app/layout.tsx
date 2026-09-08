@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, Fraunces } from "next/font/google";
 import MetaPixel from "@/components/MetaPixel";
 import Clarity from "@/components/Clarity";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-const instrumentSerif = Instrument_Serif({
+const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
-  weight: "400",
+  weight: ["400", "500", "600", "700", "900"],
   style: ["normal", "italic"],
 });
 
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr-CA" className={`${dmSans.variable} ${instrumentSerif.variable}`}>
+    <html lang="fr-CA" className={`${spaceGrotesk.variable} ${fraunces.variable}`}>
       <body className="min-h-screen antialiased">
         <MetaPixel />
         <Clarity />

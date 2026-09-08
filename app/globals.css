@@ -2,45 +2,46 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", "Elza", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --color-ink-950: #000000;
-  --color-ink-900: #0a0a0a;
-  --color-ink-800: #141414;
-  --color-ink-700: #1f1f1f;
+  --color-ink-900: #050505;
+  --color-ink-800: #0d0d0d;
+  --color-ink-700: #161616;
 
-  /* Thème WHITE LABEL — noir / doré / blanc.
-     Nombres bas = texte foncé (quasi noir) lisible sur fond blanc ;
-     nombres hauts = remplissages de boutons/cartes noirs. */
-  --color-brand-50: #f5f5f4;
-  --color-brand-100: #0a0a0a;
-  --color-brand-200: #1c1c1c;
-  --color-brand-300: #3d3d3d;
-  --color-brand-400: #262626;
-  --color-brand-500: #141414;
-  --color-brand-600: #0f0f0f;
-  --color-brand-700: #000000;
-  --color-brand-800: #000000;
-  --color-brand-900: #000000;
+  /* Thème WHITE LABEL — SOMBRE : fond noir, texte blanc, accent doré.
+     Nombres bas = texte clair (blanc) lisible sur fond noir ;
+     500-700 = remplissages DORÉS des boutons ; 800-900 = surfaces sombres. */
+  --color-brand-50: #171717;
+  --color-brand-100: #ffffff;
+  --color-brand-200: #e8e8e8;
+  --color-brand-300: #b9b3a4;
+  --color-brand-400: #d8b23a;
+  --color-brand-500: #c9a227;
+  --color-brand-600: #a8851c;
+  --color-brand-700: #86680f;
+  --color-brand-800: #1a1a1a;
+  --color-brand-900: #0a0a0a;
 
   /* Doré — accent de marque */
-  --color-gold: #c9a227;
-  --color-gold-soft: #e0c264;
+  --color-gold: #d8b23a;
+  --color-gold-soft: #ecc866;
 
-  --color-slate-accent: #0a0a0a;
-  --color-slate-soft: #c9a227;
+  /* Bordures/traits clairs sur fond sombre (utilisés en border-.../opacité) */
+  --color-slate-accent: #ffffff;
+  --color-slate-soft: #d8b23a;
 
-  /* Textes secondaires — gris neutres lisibles sur fond blanc */
-  --color-slate-300: #4b4b4b;
-  --color-slate-400: #5c5c5c;
-  --color-slate-500: #6e6e6e;
-  --color-slate-600: #444444;
+  /* Textes secondaires — gris clairs lisibles sur fond noir */
+  --color-slate-300: #cfcac0;
+  --color-slate-400: #a9a9a9;
+  --color-slate-500: #8a8a8a;
+  --color-slate-600: #6b6b6b;
 }
 
 html, body {
-  background: linear-gradient(180deg, #ffffff 0%, #fafafa 45%, #f2f2f2 100%);
-  color: #0a0a0a;
+  background: #000000;
+  color: #ffffff;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -49,17 +50,37 @@ html, body {
 
 body {
   overflow-x: hidden;
+  position: relative;
 }
 
-/* Surface claire givrée (thème blanc white-label) */
+/* Effets de flou lumineux (halos dorés) en arrière-plan de tous les écrans */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgba(216, 178, 58, 0.20), transparent) 14% 12% / 46vmax 46vmax no-repeat,
+    radial-gradient(closest-side, rgba(216, 178, 58, 0.12), transparent) 88% 8% / 38vmax 38vmax no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.05), transparent) 62% 96% / 52vmax 52vmax no-repeat,
+    radial-gradient(closest-side, rgba(216, 178, 58, 0.08), transparent) 30% 80% / 40vmax 40vmax no-repeat;
+  filter: blur(48px);
+}
+
+/* Titres plus gras et plus puissants */
+h1 { font-weight: 800; letter-spacing: -0.02em; }
+h2, h3 { font-weight: 700; letter-spacing: -0.015em; }
+
+/* Surface givrée sombre (thème noir white-label) */
 @utility glass-card {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    0 24px 60px -28px rgba(0, 0, 0, 0.28),
-    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    0 24px 60px -28px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
 }
 
 @utility glass-card-light {
@@ -84,12 +105,12 @@ body {
 .ai-shimmer {
   background-image: linear-gradient(
     90deg,
-    #0a0a0a 0%,
-    #c9a227 22%,
-    #e0c264 44%,
-    #0a0a0a 62%,
-    #c9a227 82%,
-    #0a0a0a 100%
+    #d8b23a 0%,
+    #ffffff 22%,
+    #ecc866 44%,
+    #d8b23a 62%,
+    #ffffff 82%,
+    #d8b23a 100%
   );
   background-size: 200% auto;
   background-clip: text;
@@ -101,12 +122,12 @@ body {
 .ai-shimmer-fast {
   background-image: linear-gradient(
     90deg,
-    #0a0a0a 0%,
-    #c9a227 22%,
-    #e0c264 44%,
-    #0a0a0a 62%,
-    #c9a227 82%,
-    #0a0a0a 100%
+    #d8b23a 0%,
+    #ffffff 22%,
+    #ecc866 44%,
+    #d8b23a 62%,
+    #ffffff 82%,
+    #d8b23a 100%
   );
   background-size: 200% auto;
   background-clip: text;
@@ -132,9 +153,9 @@ body {
   opacity: 0.5;
 }
 
-/* Carte fond non-interactive — monochrome gris, rues visibles */
+/* Carte fond non-interactive — inversée en sombre, rues en filet clair */
 .map-mono {
-  filter: grayscale(1) contrast(1.05) brightness(1.02) opacity(0.55);
+  filter: grayscale(1) invert(0.92) contrast(0.95) brightness(0.85) opacity(0.35);
 }
 
 .map-no-interaction {

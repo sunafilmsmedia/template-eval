@@ -19,19 +19,19 @@ interface Props {
 const VERDICT_BADGE: Record<Verdict, { label: string; color: string; bg: string; ring: string }> = {
   favorable: {
     label: "Moment idéal",
-    color: "text-emerald-600",
+    color: "text-emerald-400",
     bg: "bg-emerald-500/10",
     ring: "ring-emerald-500/30",
   },
   moyen: {
     label: "Prêt à vendre",
-    color: "text-amber-600",
+    color: "text-amber-400",
     bg: "bg-amber-500/10",
     ring: "ring-amber-500/30",
   },
   defavorable: {
     label: "Pas encore prêt",
-    color: "text-rose-600",
+    color: "text-rose-400",
     bg: "bg-rose-500/10",
     ring: "ring-rose-500/30",
   },
@@ -370,8 +370,8 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
       className="
         relative overflow-hidden
         rounded-3xl p-7 sm:p-9
-        bg-gradient-to-br from-[var(--color-brand-800)] via-[var(--color-brand-700)] to-[var(--color-brand-900)]
-        shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.06)_inset]
+        bg-gradient-to-br from-[var(--color-brand-800)] via-[var(--color-brand-900)] to-black
+        shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(216,178,58,0.14)_inset]
       "
     >
       <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[var(--color-brand-400)]/20 blur-3xl" />

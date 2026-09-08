@@ -31,7 +31,7 @@ export default function BooleanQuestion({ value, onChange }: Props) {
               ${
                 selected
                   ? "bg-gradient-to-br from-[var(--color-brand-500)] to-[var(--color-brand-700)] border border-[var(--color-brand-400)] text-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)]"
-                  : "glass-card text-[var(--color-brand-100)] hover:border-[var(--color-slate-accent)]/20 hover:bg-white/70"
+                  : "glass-card text-[var(--color-brand-100)] hover:border-[var(--color-slate-accent)]/20 hover:bg-white/10"
               }
             `}
           >

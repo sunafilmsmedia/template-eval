@@ -53,14 +53,14 @@ export default function HeroBackground() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 32%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.05) 100%)",
+            "radial-gradient(ellipse at 50% 32%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.85) 100%)",
         }}
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.1) 22%, rgba(255,255,255,0.1) 70%, rgba(242,242,242,0.92) 100%)",
+            "linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.4) 70%, rgba(0,0,0,0.92) 100%)",
         }}
       />
     </div>

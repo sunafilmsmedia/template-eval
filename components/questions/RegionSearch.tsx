@@ -97,7 +97,7 @@ export default function RegionSearch({ value, onChange }: Props) {
             className="
               w-full text-left glass-card rounded-xl px-4 py-3
               flex items-center justify-between gap-3
-              hover:bg-white/70 hover:border-[var(--color-slate-accent)]/20
+              hover:bg-white/10 hover:border-[var(--color-slate-accent)]/20
               transition-colors group
             "
           >

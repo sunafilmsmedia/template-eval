@@ -104,7 +104,7 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
       className="
         mt-12
         rounded-3xl p-6 sm:p-8
-        bg-white/65
+        bg-white/5
         border border-[var(--color-slate-accent)]/12
         shadow-[0_30px_80px_-30px_rgba(0,0,0,0.3)]
       "
@@ -173,7 +173,7 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
             onChange={(e) => setConsent(e.target.checked)}
             className="peer sr-only"
           />
-          <span className="block w-5 h-5 rounded-md border border-[var(--color-slate-accent)]/30 bg-white/70 peer-checked:bg-[var(--color-brand-500)] peer-checked:border-[var(--color-brand-400)] transition-colors" />
+          <span className="block w-5 h-5 rounded-md border border-[var(--color-slate-accent)]/30 bg-white/10 peer-checked:bg-[var(--color-brand-500)] peer-checked:border-[var(--color-brand-400)] transition-colors" />
           <svg
             className="absolute inset-0 m-auto w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity"
             viewBox="0 0 12 12"

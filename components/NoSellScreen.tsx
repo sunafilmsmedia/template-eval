@@ -52,9 +52,9 @@ export default function NoSellScreen({ answers: _answers, onRestart }: Props) {
           className="
             mt-10 inline-flex items-center gap-2
             px-6 py-3 rounded-full text-sm font-medium
-            bg-white/60 border border-[var(--color-slate-accent)]/15
+            bg-white/10 border border-[var(--color-slate-accent)]/15
             text-[var(--color-brand-100)]
-            hover:bg-white/85 hover:border-[var(--color-slate-accent)]/25
+            hover:bg-white/20 hover:border-[var(--color-slate-accent)]/25
             transition-all
           "
         >

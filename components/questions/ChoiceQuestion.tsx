@@ -29,7 +29,7 @@ export default function ChoiceQuestion({ choices, value, onChange }: Props) {
               ${
                 selected
                   ? "bg-gradient-to-br from-[var(--color-brand-500)] to-[var(--color-brand-700)] border border-[var(--color-brand-400)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)]"
-                  : "glass-card hover:border-[var(--color-slate-accent)]/20 hover:bg-white/70"
+                  : "glass-card hover:border-[var(--color-slate-accent)]/20 hover:bg-white/10"
               }
             `}
           >
