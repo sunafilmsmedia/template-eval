@@ -32,7 +32,12 @@ avec court-circuit « je ne veux pas vendre » (aucun envoi CRM).
    `NEXT_PUBLIC_CLARITY_ID`, `NEXT_PUBLIC_CLARITY_SCANNER_PROJECT`, `NEXT_PUBLIC_SITE_URL`.
 
 Palette : réglable dans `app/globals.css` (bloc `@theme`, variables `--color-brand-*` et
-`--color-gold`). Par défaut : noir / doré / blanc.
+`--color-gold`). Par défaut : thème sombre (fond noir, texte blanc, accent doré, halos flous).
+
+Polices : titres en **Coco Sharp Bold** (stand-in **Outfit** via `next/font/google`, car Coco
+Sharp est une police commerciale). Pour brancher le vrai Coco Sharp : dépose les fichiers dans
+`app/fonts/`, remplace le bloc `Outfit(...)` de `app/layout.tsx` par `localFont({ src: ... })`,
+et garde `--font-serif: "Coco Sharp", ...` dans `app/globals.css`.
 
 ## Développement
 ```bash

@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Archivo, Archivo_Black } from "next/font/google";
+import { Outfit } from "next/font/google";
 import MetaPixel from "@/components/MetaPixel";
 import Clarity from "@/components/Clarity";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-// Corps de texte — Archivo (grotesque moderne, plusieurs graisses).
-const archivo = Archivo({
+// STAND-IN de « Coco Sharp Bold » — Outfit (géométrique moderne, proche de
+// Coco Sharp). Pour utiliser le vrai Coco Sharp : place les fichiers dans
+// app/fonts/ et remplace ce bloc par un `next/font/local` (voir README).
+//
+// Corps de texte.
+const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
-// Titres / display — Archivo Black (une seule graisse ultra-grasse).
-// On l'expose sur --font-serif car c'est la variable utilisée par toutes
-// les classes `font-serif` (titres, gros chiffres, signature).
-const archivoBlack = Archivo_Black({
+// Titres / display (utilisé par les classes `font-serif`).
+const outfitDisplay = Outfit({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
-  weight: "400",
+  weight: ["600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr-CA" className={`${archivo.variable} ${archivoBlack.variable}`}>
+    <html lang="fr-CA" className={`${outfit.variable} ${outfitDisplay.variable}`}>
       <body className="min-h-screen antialiased">
         <MetaPixel />
         <Clarity />
