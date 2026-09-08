@@ -2,8 +2,8 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Archivo Black", "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --color-ink-950: #000000;
   --color-ink-900: #050505;
@@ -68,9 +68,10 @@ body::before {
   filter: blur(48px);
 }
 
-/* Titres plus gras et plus puissants */
-h1 { font-weight: 800; letter-spacing: -0.02em; }
-h2, h3 { font-weight: 700; letter-spacing: -0.015em; }
+/* Titres — Archivo Black porte déjà tout le poids : pas de faux-bold,
+   tracking resserré pour un rendu display moderne. */
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; }
+.font-serif { letter-spacing: -0.02em; }
 
 /* Surface givrée sombre (thème noir white-label) */
 @utility glass-card {

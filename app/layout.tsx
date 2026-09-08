@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Space_Grotesk, Fraunces } from "next/font/google";
+import { Archivo, Archivo_Black } from "next/font/google";
 import MetaPixel from "@/components/MetaPixel";
 import Clarity from "@/components/Clarity";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+// Corps de texte — Archivo (grotesque moderne, plusieurs graisses).
+const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
-const fraunces = Fraunces({
+// Titres / display — Archivo Black (une seule graisse ultra-grasse).
+// On l'expose sur --font-serif car c'est la variable utilisée par toutes
+// les classes `font-serif` (titres, gros chiffres, signature).
+const archivoBlack = Archivo_Black({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
-  weight: ["400", "500", "600", "700", "900"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr-CA" className={`${spaceGrotesk.variable} ${fraunces.variable}`}>
+    <html lang="fr-CA" className={`${archivo.variable} ${archivoBlack.variable}`}>
       <body className="min-h-screen antialiased">
         <MetaPixel />
         <Clarity />
